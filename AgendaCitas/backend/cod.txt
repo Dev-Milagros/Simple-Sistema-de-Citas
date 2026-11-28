@@ -1,0 +1,8 @@
+Instalar
+- python -m pip install django
+Ver si esta instalada
+- python -m django --version
+Instalar dependencias
+- python -m pip install djangorestframework django-cors-headers python-dotenv gspread google-auth
+Guardar dependencias
+- pip freeze > requirements.txt

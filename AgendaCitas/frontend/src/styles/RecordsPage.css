@@ -1,0 +1,316 @@
+.records-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.records-shell {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+
+.records-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.records-back {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.records-back:hover {
+  background: var(--color-surface-hover);
+}
+
+.records-heading {
+  margin-bottom: 24px;
+}
+
+.records-heading h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 5vw, 36px);
+}
+
+.records-heading p {
+  color: var(--color-text-muted);
+}
+
+.records-export {
+  margin-bottom: 28px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.records-export-heading {
+  margin-bottom: 16px;
+}
+
+.records-export-heading h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.records-export-heading p,
+.records-export-help {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.records-export-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.records-export-controls label {
+  display: flex;
+  min-width: 180px;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.records-export-controls input {
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.records-export-count {
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.records-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.records-export-button {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-input);
+  background: var(--color-primary);
+  color: #111111;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.records-export-button.secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.records-export-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.records-export-help {
+  margin-top: 12px;
+}
+
+.records-print-report {
+  display: none;
+}
+
+.records-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.records-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.records-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.records-count {
+  margin: 16px 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.records-list {
+  display: grid;
+  gap: 12px;
+}
+
+.record-card {
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.record-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.record-heading h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.record-heading p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.record-time {
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.record-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.record-details dt {
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.record-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.records-empty {
+  padding: 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .records-page {
+    padding: 16px;
+  }
+
+  .records-header {
+    margin-bottom: 28px;
+  }
+
+  .record-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .records-export-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .records-export-button {
+    flex: 1 1 auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 14mm;
+  }
+
+  .records-page {
+    min-height: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .records-shell {
+    width: 100%;
+    margin: 0;
+  }
+
+  .records-header,
+  .records-content {
+    display: none !important;
+  }
+
+  .records-print-report {
+    display: block;
+    color: #000000;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+  }
+
+  .records-print-report h1 {
+    margin: 0 0 8px;
+    font-size: 18pt;
+  }
+
+  .records-print-report p {
+    margin: 0 0 6px;
+  }
+
+  .records-print-report table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    table-layout: auto;
+  }
+
+  .records-print-report thead {
+    display: table-header-group;
+  }
+
+  .records-print-report th,
+  .records-print-report td {
+    padding: 6px;
+    border: 1px solid #444444;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .records-print-report tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
